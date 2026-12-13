@@ -1,8 +1,3 @@
-/**
- * FOC Slave Controller - Autonomous lawn mower
- * ESP32-S3 | Hoverboard BLDC | SimpleFOC
- */
-
 #include <SimpleFOC.h>
 #include <Adafruit_NeoPixel.h>
 
