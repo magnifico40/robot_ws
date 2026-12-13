@@ -172,7 +172,6 @@ void customCalibration() {
   motor.setPhaseVoltage(0, 0, 0);
   delay(500);
 
-  // 4. Finalna synchronizacja
   for (float v = 0; v <= motor.voltage_sensor_align; v += 0.1f) {
     motor.setPhaseVoltage(v, 0, 3 * _PI_2);
     delay(15);
@@ -234,7 +233,6 @@ void setup() {
   uint32_t mv = analogReadMilliVolts(PIN_VBAT);
   filtered_vbat = (mv / 1000.0f) * VBAT_DIV_RATIO;
 
-  // check if battery connected
   while (readBatteryVoltage() < BATTERY_UNDERVOLTAGE) {
     setLED(255, 100, 0); 
     delay(250); 
@@ -264,7 +262,7 @@ void loop() {
   if (!faultActive) {
     motor.loopFOC();
 
-    // FAILSAFE: no data from Master
+    // no data from Master
     if (millis() - lastMasterMsg > MASTER_TIMEOUT_MS) {
       motor.target = 0;
     }
