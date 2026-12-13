@@ -10,7 +10,7 @@
 
 3. /src/my_robot_system
    * /config
-     * camera_extrinsic_calibration.yaml - macierz transformacji lidar → kamera 
+     * camera_extrinsic_calibration.yaml - macierz transformacji lidar -> kamera 
      * camera_intrinsic_calibration.yaml - parametry wewnętrzne kamery: macierz kamery i dystorsja 
      * ekf.yaml - konfiguracja filtru EKF (fuzja odometrii kół i IMU)
      * general_configuration.yaml - ustawienia ogólne: topiki lidaru i kamery, rozmiar obrazu, parametry szachownicy kalibracyjnej, ścieżki
@@ -28,7 +28,7 @@
      * save_map_all.py - zapis mapy do plików .pgm i .yaml
      * get_intrinsic_camera_calibration.py - narzędzie do kalibracji kamery
      
-4. start.sh - skrypt odpalający system robta 
+4. start.sh - skrypt odpalający system robota 
 
 # Instalacja i konfiguracja środowiska
 
@@ -43,22 +43,19 @@
 ### Opcja A: klonowanie z repozytorium na komputerze pokładowym robota
 
 ```bash
-git clone https://github.com/magnifico40/autonomous-inspector.git
+git clone https://github.com/magnifico40/robot_ws.git
 ```
 
 
 ### Opcja B: archiwum ZIP
 
-1. Wejdź na stronę repozytorium: https://github.com/magnifico40/autonomous-inspector
-2. Kliknij **Code → Download ZIP**.
+1. Wejdź na stronę repozytorium: https://github.com/magnifico40/robot_ws
+2. Kliknij **Code -> Download ZIP**.
 3. Rozpakuj archiwum na komputerze pokładowym robota
 
 
 ## 3. Instalacja ROS 2
-Pobierz wydanie ROS2 Jazzy Jalisco zgodnie z instrukcją
-
-
-Wybierz wydanie ROS 2 pasujące do wersji Ubuntu na robocie i postępuj według oficjalnej instrukcji:
+Pobierz wydanie ROS2 Jazzy Jalisco zgodnie z instrukcją:
 https://docs.ros.org/en/jazzy/Installation.html
 
 
@@ -77,17 +74,17 @@ sudo apt install ros-jazzy-<nazwa-pakietu>
 
 | Do czego w projekcie | Pakiet (`apt`) | Dokumentacja i instrukcja |
 |---|---|---|
-| Nawigacja autonomiczna (Nav2) | `navigation2`, `nav2-bringup` | https://docs.nav2.org/ → *Getting Started* |
+| Nawigacja autonomiczna (Nav2) | `navigation2`, `nav2-bringup` | https://docs.nav2.org/ -> *Getting Started* |
 | Mapowanie i lokalizacja (SLAM Toolbox) | `slam-toolbox` | https://github.com/SteveMacenski/slam_toolbox |
 | Filtr EKF (fuzja odometrii kół i IMU) | `robot-localization` | https://github.com/cra-ros-pkg/robot_localization |
 | Obsługa LiDAR| `rplidar-ros`| https://github.com/Slamtec/rplidar_ros |
 
-## 6. Budowa pakietu
+## 5. Budowa pakietu
 
 
 
 
-Po instalacji ROS 2 oraz wymaganych pakietów przebududuj środowisko:
+Po instalacji ROS 2 oraz wymaganych pakietów przebuduj środowisko:
 ```bash
 source /opt/ros/jazzy/setup.bash 
 cd robot_ws
@@ -99,14 +96,14 @@ bash start.sh
 ```
 
 
-## 7. Pulpit operatora (HMI) na komputerze
+## 6. Pulpit operatora (HMI) na komputerze
 Skopiuj folder HMI na komputer operatora, następnie przygotuj środowisko:
 ```bash
 cd HMI
 pip install -r requirements.txt
 ```
 
-## 8. Firmware ESP32
+## 7. Firmware ESP32
 
 1. Zainstaluj Arduino IDE: https://www.arduino.cc/en/software
 2. Dodaj obsługę płytek ESP32: https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html
