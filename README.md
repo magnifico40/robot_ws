@@ -1,3 +1,7 @@
+# Wstęp
+
+Repozytorium zawiera oprogramowanie prototypu autonomicznego robota mobilnego przeznaczonego do mapowania 2D oraz bezkontaktowej inspekcji infrastruktury przemysłowej, zrealizowanego w ramach pracy dyplomowej inżynierskiej. System łączy architekturę niskopoziomową, opartą o mikrokontrolery ESP32-S3 z warstwą wysokopoziomową w środowisku ROS 2 Jazzy. Platforma wykrywa przegrzania, zmiany jakości powietrza oraz obecność osób w strefie roboczej, udostępniając podgląd i sterowanie misją w dedykowanej aplikacji operatorskiej.
+
 # Struktura
 
 1. /ESP32_Code
