@@ -1,0 +1,5 @@
+opencv-python-headless==5.0.0.93
+PyQt5==5.15.11
+PyYAML==6.0.3
+requests==2.34.2
+websocket-client==1.9.2
