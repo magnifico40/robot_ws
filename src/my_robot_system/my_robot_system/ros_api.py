@@ -29,6 +29,19 @@ active_processes = {
 }
 
 
+def get_wifi_rssi():
+    try:
+        with open("/proc/net/wireless", "r") as f:
+            lines = f.readlines()
+        for line in lines[2:]:
+            parts = line.split()
+            if len(parts) >= 4:
+                return float(parts[3].rstrip('.'))
+    except Exception:
+        pass
+    return None
+
+
 class DashboardBridgeNode(Node):
     def __init__(self):
         super().__init__('dashboard_bridge_node')
@@ -171,7 +184,6 @@ class DashboardBridgeNode(Node):
                 "y": map_y,
                 "timestamp": msg.header.stamp.sec
             })
-            
 
     def _goal_response_callback(self, future):
         try:
@@ -195,7 +207,7 @@ class DashboardBridgeNode(Node):
         msg.angular.z = float(angular_z)
         self.pub_cmd_vel.publish(msg)
 
-    def send_nav_goal(self, x, y):
+    def send_nav_goal(self, x, y, yaw=None):
         self.cancel_nav()
         msg = PoseStamped()
         msg.header.stamp = self.get_clock().now().to_msg()
@@ -205,8 +217,13 @@ class DashboardBridgeNode(Node):
         msg.pose.position.z = 0.0
         msg.pose.orientation.x = 0.0
         msg.pose.orientation.y = 0.0
-        msg.pose.orientation.z = 0.0
-        msg.pose.orientation.w = 1.0
+        if yaw is not None:
+            yaw = float(yaw)
+            msg.pose.orientation.z = math.sin(yaw / 2.0)
+            msg.pose.orientation.w = math.cos(yaw / 2.0)
+        else:
+            msg.pose.orientation.z = 0.0
+            msg.pose.orientation.w = 1.0
         self.pub_goal.publish(msg)
 
         if self.nav_to_pose_client.wait_for_server(timeout_sec=0.5):
@@ -369,11 +386,17 @@ async def websocket_endpoint(websocket: WebSocket):
             if payload.get("type") == "cmd_vel":
                 ros_node.cancel_nav()
                 ros_node.send_cmd_vel(payload["linear_x"], payload["angular_z"])
+            elif payload.get("type") == "ping":
+                await websocket.send_text(json.dumps({
+                    "type": "pong",
+                    "seq": payload.get("seq"),
+                    "rssi": get_wifi_rssi()
+                }))
             elif payload.get("type") == "estop":
                 ros_node.cancel_nav()
                 ros_node.send_cmd_vel(0.0, 0.0)
             elif payload.get("type") == "nav_goal":
-                ros_node.send_nav_goal(payload["x"], payload["y"])
+                ros_node.send_nav_goal(payload["x"], payload["y"], payload.get("yaw"))
             elif payload.get("type") == "nav_path":
                 ros_node.send_nav_path(payload["waypoints"])
             elif payload.get("type") == "launch":

@@ -106,7 +106,7 @@ class RecognitionNode(Node):
         self.declare_parameter("confidence_threshold", 0.65)
         self.declare_parameter("iou_threshold", 0.45)
         self.declare_parameter("jpeg_quality", 85)
-        self.declare_parameter("person_cooldown_sec", 10.0)
+        self.declare_parameter("person_cooldown_sec", 0.2)
         self.declare_parameter("lidar_skip_rate", 1)
         self.declare_parameter("draw_lidar_points", True)
 
